@@ -1,11 +1,30 @@
-import { ScrollView, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
+import { useState } from 'react';
+import {
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  useColorScheme,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import CategoryCard from '@/components/CategoryCard';
 import { Colors, MaxContentWidth, type Palette } from '@/constants/theme';
+import { categories, type Category } from '@/data/categories';
 
 export default function HomeScreen() {
   const palette = Colors[useColorScheme() === 'dark' ? 'dark' : 'light'];
   const styles = createStyles(palette);
+  const [searchQuery, setSearchQuery] = useState('');
+  const trimmedQuery = searchQuery.trim();
+
+  function handleCategoryPress(category: Category) {
+    Alert.alert(category.name, 'Category pages arrive in the next update.');
+  }
+
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -24,12 +43,28 @@ export default function HomeScreen() {
             <Text style={styles.locationValue}>North Hostel Block, Campus Gate 2</Text>
           </View>
 
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Search notebooks, pens, snacks, bottles..."
-            placeholderTextColor={palette.textSecondary}
-            accessibilityLabel="Search campus essentials"
-          />
+          <View style={styles.searchRow}>
+            <TextInput
+              style={styles.searchInput}
+              placeholder="Search notebooks, pens, snacks, bottles..."
+              placeholderTextColor={palette.textSecondary}
+              accessibilityLabel="Search campus essentials"
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+            />
+            {searchQuery.length > 0 && (
+              <Pressable
+                style={styles.clearButton}
+                accessibilityRole="button"
+                accessibilityLabel="Clear search"
+                onPress={() => setSearchQuery('')}>
+                <Text style={styles.clearText}>✕</Text>
+              </Pressable>
+            )}
+          </View>
+          {trimmedQuery.length > 0 && (
+            <Text style={styles.searchPreview}>{`Searching for: ${trimmedQuery}`}</Text>
+          )}
         </View>
       </View>
 
@@ -41,6 +76,13 @@ export default function HomeScreen() {
             Browse stationery for lectures, snacks for late-night study sessions, and study gear for
             exam week. Pick up bottles to stay hydrated and room essentials for your hostel room.
           </Text>
+          <View style={styles.grid}>
+            {categories.map((category) => (
+              <View key={category.id} style={styles.gridItem}>
+                <CategoryCard category={category} onPress={handleCategoryPress} />
+              </View>
+            ))}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -113,13 +155,33 @@ function createStyles(palette: Palette) {
       fontWeight: '600',
       color: palette.headerText,
     },
+    searchRow: {
+      justifyContent: 'center',
+    },
     searchInput: {
       minHeight: 48,
+      paddingRight: 48,
       paddingHorizontal: 14,
       borderRadius: 12,
       fontSize: 15,
       backgroundColor: palette.backgroundElement,
       color: palette.text,
+    },
+    clearButton: {
+      position: 'absolute',
+      right: 0,
+      width: 48,
+      height: 48,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    clearText: {
+      fontSize: 16,
+      color: palette.textSecondary,
+    },
+    searchPreview: {
+      fontSize: 14,
+      color: palette.headerMuted,
     },
     scroll: {
       flex: 1,
@@ -156,6 +218,16 @@ function createStyles(palette: Palette) {
       lineHeight: 22,
       color: palette.textSecondary,
       marginTop: 8,
+    },
+    grid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      rowGap: 12,
+      marginTop: 16,
+    },
+    gridItem: {
+      width: '33.33%',
+      paddingHorizontal: 6,
     },
   });
 }

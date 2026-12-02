@@ -8,7 +8,7 @@ describe('CategoryCard', () => {
     const onPress = jest.fn();
     await render(<CategoryCard category={categories[0]} onPress={onPress} />);
     expect(screen.getByText('Stationery')).toBeTruthy();
-    fireEvent.press(screen.getByRole('button', { name: 'Browse Stationery' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Browse Stationery' }));
     expect(onPress).toHaveBeenCalledWith(categories[0]);
   });
 });
