@@ -32,6 +32,13 @@ npx expo lint
 - Explore tab kept as a simple placeholder screen.
 - Jest tests for the Home and Explore content.
 
+### Assignment 2 — Search and category grid
+
+- Controlled search: the `TextInput` is bound to `searchQuery` state through `value` and `onChangeText`.
+- Clear button: a "✕" control appears only while the input is not empty and resets it.
+- Preview: "Searching for: ..." shows the trimmed query, and stays hidden for blank or whitespace-only input.
+- Data-driven grid: typed `categories` render as `CategoryCard`s in a wrapping three-column row; tapping one shows an alert with its name.
+
 ## Structure
 
 ```text
