@@ -37,6 +37,7 @@ export default function ProductCard({ product, onAdd }: Props) {
 function createStyles(palette: Palette) {
   return StyleSheet.create({
     card: {
+      flex: 1,
       padding: 8,
       borderRadius: 12,
       borderWidth: 1,

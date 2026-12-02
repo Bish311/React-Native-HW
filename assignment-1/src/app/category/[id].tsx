@@ -2,8 +2,8 @@ import { type Href, Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Alert, FlatList, Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Colors, MaxContentWidth, type Palette } from '@/constants/theme';
 import ProductCard from '@/components/ProductCard';
+import { Colors, MaxContentWidth, type Palette } from '@/constants/theme';
 import { categories } from '@/data/categories';
 import { products, type Product } from '@/data/products';
 import { formatItemCount } from '@/utils/format';
@@ -46,7 +46,9 @@ export default function CategoryScreen() {
           />
         ) : (
           <>
-            <Text style={styles.title}>Category not found</Text>
+            <Text style={styles.title} accessibilityRole="header">
+              Category not found
+            </Text>
             <Pressable
               style={styles.button}
               accessibilityRole="button"

@@ -20,6 +20,8 @@ function renderScreen(element: React.ReactElement) {
 }
 
 describe('HomeScreen', () => {
+  beforeEach(() => mockPush.mockClear());
+
   it('renders header, location and category heading', async () => {
     await renderScreen(<HomeScreen />);
     expect(screen.getByText('CampusStore')).toBeTruthy();
