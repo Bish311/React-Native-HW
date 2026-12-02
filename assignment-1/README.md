@@ -154,6 +154,13 @@ Prices are whole rupees. `formatPrice` and `formatItemCount` in `src/utils/forma
 
 ## Screenshots
 
-![Home](docs/screenshots/home.png)
+Captured from the web build at a 390 x 844 phone viewport, in dark mode.
 
-![Category](docs/screenshots/category.png)
+| Milestone | Screen 1 | Screen 2 |
+| --- | --- | --- |
+| Assignment 1 | <img src="docs/screenshots/a1-home.png" width="200" alt="A1 home"> | <img src="docs/screenshots/a1-explore.png" width="200" alt="A1 explore"> |
+| Assignment 2 | <img src="docs/screenshots/a2-home.png" width="200" alt="A2 category grid"> | <img src="docs/screenshots/a2-search.png" width="200" alt="A2 search preview"> |
+| Assignment 3 | <img src="docs/screenshots/a3-category.png" width="200" alt="A3 category route"> | <img src="docs/screenshots/a3-not-found.png" width="200" alt="A3 category not found"> |
+| Assignment 4 | <img src="docs/screenshots/a4-category.png" width="200" alt="A4 snacks products"> | <img src="docs/screenshots/a4-study-gear.png" width="200" alt="A4 study gear products"> |
+| Assignment 5 | <img src="docs/screenshots/home.png" width="200" alt="A5 home"> | <img src="docs/screenshots/category.png" width="200" alt="A5 two-column catalog"> |
+| Assignment 5 | <img src="docs/screenshots/a5-empty.png" width="200" alt="A5 empty category"> | |
