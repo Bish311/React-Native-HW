@@ -1,10 +1,14 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { Alert } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import ExploreScreen from '@/app/explore';
-import HomeScreen from '@/app/index';
+import ExploreScreen from '@/app/(tabs)/explore';
+import HomeScreen from '@/app/(tabs)/index';
 import { categories } from '@/data/categories';
+
+const mockPush = jest.fn();
+jest.mock('expo-router', () => ({
+  useRouter: () => ({ push: mockPush }),
+}));
 
 const initialMetrics = {
   frame: { x: 0, y: 0, width: 320, height: 640 },
@@ -53,11 +57,10 @@ describe('HomeScreen', () => {
     }
   });
 
-  it('tapping a card alerts its name', async () => {
-    const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  it('tapping a card pushes its route', async () => {
     await renderScreen(<HomeScreen />);
     await fireEvent.press(screen.getByRole('button', { name: 'Browse Snacks' }));
-    expect(alertSpy).toHaveBeenCalledWith('Snacks', 'Category pages arrive in the next update.');
+    expect(mockPush).toHaveBeenCalledWith({ pathname: '/category/[id]', params: { id: 'snacks' } });
   });
 });
 
