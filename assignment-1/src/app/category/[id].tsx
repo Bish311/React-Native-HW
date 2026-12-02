@@ -1,4 +1,4 @@
-import { type Href, Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -28,7 +28,7 @@ export default function CategoryScreen() {
               style={styles.button}
               accessibilityRole="button"
               accessibilityLabel="Back to Home"
-              onPress={() => router.replace('/' as Href)}>
+              onPress={() => router.replace('/')}>
               <Text style={styles.buttonText}>Back to Home</Text>
             </Pressable>
           </>
