@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Alert } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import CategoryScreen from '@/app/category/[id]';
@@ -35,12 +36,11 @@ describe('CategoryScreen', () => {
     mockReplace.mockClear();
   });
 
-  it('valid id shows name, title and placeholder', async () => {
+  it('valid id shows name and title', async () => {
     mockId = 'bottles';
     await renderScreen();
     expect(screen.getByText('title:Bottles')).toBeTruthy();
     expect(screen.getByText('Bottles')).toBeTruthy();
-    expect(screen.getByText('Products coming next')).toBeTruthy();
   });
 
   it('unknown id shows not-found without crashing', async () => {
@@ -55,5 +55,21 @@ describe('CategoryScreen', () => {
     await renderScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Back to Home' }));
     expect(mockReplace).toHaveBeenCalledWith('/');
+  });
+
+  it('shows only products of the selected category', async () => {
+    mockId = 'bottles';
+    await renderScreen();
+    expect(screen.getByText('Steel Water Bottle')).toBeTruthy();
+    expect(screen.getByText('Insulated Coffee Flask')).toBeTruthy();
+    expect(screen.queryByText('Hanger Set')).toBeNull();
+  });
+
+  it('ADD alerts the product name', async () => {
+    mockId = 'bottles';
+    const spy = jest.spyOn(Alert, 'alert');
+    await renderScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Add Steel Water Bottle' }));
+    expect(spy).toHaveBeenCalledWith('Steel Water Bottle', 'Cart is coming soon.');
   });
 });

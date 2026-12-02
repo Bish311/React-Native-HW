@@ -1,9 +1,11 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors, MaxContentWidth, type Palette } from '@/constants/theme';
+import ProductCard from '@/components/ProductCard';
 import { categories } from '@/data/categories';
+import { products, type Product } from '@/data/products';
 
 export default function CategoryScreen() {
   const palette = Colors[useColorScheme() === 'dark' ? 'dark' : 'light'];
@@ -11,6 +13,11 @@ export default function CategoryScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const category = categories.find((item) => item.id === id);
+  const categoryProducts = products.filter((product) => product.categoryId === id);
+
+  function handleAdd(product: Product) {
+    Alert.alert(product.name, 'Cart is coming soon.');
+  }
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
@@ -19,7 +26,13 @@ export default function CategoryScreen() {
         {category ? (
           <>
             <Text style={styles.title}>{category.name}</Text>
-            <Text style={styles.body}>Products coming next</Text>
+            <ScrollView contentContainerStyle={styles.grid}>
+              {categoryProducts.map((product) => (
+                <View key={product.id} style={styles.cell}>
+                  <ProductCard product={product} onAdd={handleAdd} />
+                </View>
+              ))}
+            </ScrollView>
           </>
         ) : (
           <>
@@ -56,9 +69,14 @@ function createStyles(palette: Palette) {
       fontWeight: '700',
       color: palette.text,
     },
-    body: {
-      fontSize: 15,
-      color: palette.textSecondary,
+    grid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'space-between',
+      rowGap: 12,
+    },
+    cell: {
+      width: '48%',
     },
     button: {
       alignSelf: 'flex-start',
