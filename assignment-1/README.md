@@ -39,14 +39,25 @@ npx expo lint
 - Preview: "Searching for: ..." shows the trimmed query, and stays hidden for blank or whitespace-only input.
 - Data-driven grid: typed `categories` render as `CategoryCard`s in a wrapping three-column row; tapping one shows an alert with its name.
 
+### Assignment 3 — Stack navigation and category route
+
+- Root `Stack` in `src/app/_layout.tsx` holds the `(tabs)` group (Home, Explore) and the `category/[id]` screen.
+- Tapping a category card pushes `/category/[id]` with the category id.
+- The category screen reads the id with `useLocalSearchParams`, sets the header title, and shows the category name.
+- An unknown id shows "Category not found" with a "Back to Home" button that calls `router.replace('/')`.
+
 ## Structure
 
 ```text
 src/
   app/
     _layout.tsx
-    index.tsx
-    explore.tsx
+    (tabs)/
+      _layout.tsx
+      index.tsx
+      explore.tsx
+    category/
+      [id].tsx
   components/
     app-tabs.tsx
     app-tabs.web.tsx
