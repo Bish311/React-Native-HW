@@ -46,6 +46,13 @@ npx expo lint
 - The category screen reads the id with `useLocalSearchParams`, sets the header title, and shows the category name.
 - An unknown id shows "Category not found" with a "Back to Home" button that calls `router.replace('/')`.
 
+### Assignment 4 — Product cards
+
+- Typed `products` catalog in `src/data/products.ts`, each linked to a category by `categoryId`.
+- `formatPrice` in `src/utils/format.ts` renders whole rupees with Indian digit grouping, such as "₹1,299".
+- `ProductCard` shows image, name (capped at two lines), quantity, price and an ADD button.
+- The category screen filters products by the route id and ADD shows an alert with the product name.
+
 ## Structure
 
 ```text
