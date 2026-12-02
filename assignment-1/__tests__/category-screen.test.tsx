@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { Alert } from 'react-native';
+import { Alert, Platform } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import CategoryScreen from '@/app/category/[id]';
@@ -71,6 +71,17 @@ describe('CategoryScreen', () => {
     await renderScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Add Steel Water Bottle' }));
     expect(spy).toHaveBeenCalledWith('Steel Water Bottle', 'Cart is coming soon.');
+  });
+
+  it('ADD uses a browser alert on web', async () => {
+    mockId = 'bottles';
+    jest.replaceProperty(Platform, 'OS', 'web');
+    const webAlert = jest.fn();
+    globalThis.alert = webAlert;
+    await renderScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Add Steel Water Bottle' }));
+    expect(webAlert).toHaveBeenCalledWith('Steel Water Bottle: Cart is coming soon.');
+    jest.restoreAllMocks();
   });
 
   it('header shows title and plural count', async () => {

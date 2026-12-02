@@ -1,5 +1,5 @@
 import { type Href, Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { Alert, FlatList, Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { Alert, FlatList, Platform, Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '@/components/ProductCard';
@@ -17,6 +17,10 @@ export default function CategoryScreen() {
   const categoryProducts = products.filter((product) => product.categoryId === id);
 
   function handleAdd(product: Product) {
+    if (Platform.OS === 'web') {
+      globalThis.alert(`${product.name}: Cart is coming soon.`);
+      return;
+    }
     Alert.alert(product.name, 'Cart is coming soon.');
   }
 
