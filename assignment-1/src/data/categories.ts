@@ -26,4 +26,9 @@ export const categories: Category[] = [
     name: 'Room Essentials',
     image: 'https://placehold.co/300x300/1B3358/F5A524/png?text=Room+Essentials',
   },
+  {
+    id: 'sports-kit',
+    name: 'Sports Kit',
+    image: 'https://placehold.co/300x300/1B3358/F5A524/png?text=Sports+Kit',
+  },
 ];

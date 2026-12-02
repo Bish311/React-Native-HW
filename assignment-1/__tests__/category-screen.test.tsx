@@ -72,4 +72,24 @@ describe('CategoryScreen', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Add Steel Water Bottle' }));
     expect(spy).toHaveBeenCalledWith('Steel Water Bottle', 'Cart is coming soon.');
   });
+
+  it('header shows title and plural count', async () => {
+    mockId = 'study-gear';
+    await renderScreen();
+    expect(screen.getByText('3 items')).toBeTruthy();
+  });
+
+  it('valid empty category shows empty message, not not-found', async () => {
+    mockId = 'sports-kit';
+    await renderScreen();
+    expect(screen.getByText('No products in Sports Kit yet')).toBeTruthy();
+    expect(screen.queryByText('Category not found')).toBeNull();
+  });
+
+  it('unknown id still shows the distinct not-found view', async () => {
+    mockId = '999';
+    await renderScreen();
+    expect(screen.getByText('Category not found')).toBeTruthy();
+    expect(screen.queryByText(/No products in/)).toBeNull();
+  });
 });
