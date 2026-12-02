@@ -74,35 +74,38 @@ An unknown id on `category/[id]` shows "Category not found" with a "Back to Home
 ## Folder structure
 
 ```text
-src/
-  app/
-    _layout.tsx
-    (tabs)/
-      _layout.tsx
-      index.tsx
-      explore.tsx
-    category/
-      [id].tsx
-  components/
-    CategoryCard.tsx
-    ProductCard.tsx
-    app-tabs.tsx
-    app-tabs.web.tsx
-    animated-icon.tsx
-  constants/
-    theme.ts
-  data/
-    categories.ts
-    products.ts
-  utils/
-    format.ts
-__tests__/
-  category-card.test.tsx
-  category-screen.test.tsx
-  data.test.ts
-  format.test.ts
-  home.test.tsx
-  product-card.test.tsx
+assignment-1/
+├── src/
+│   ├── app/                       Expo Router routes
+│   │   ├── _layout.tsx            Root Stack and theme
+│   │   ├── (tabs)/
+│   │   │   ├── _layout.tsx        Home and Explore tabs
+│   │   │   ├── index.tsx          Home: header, search, category grid
+│   │   │   └── explore.tsx        Explore placeholder
+│   │   └── category/
+│   │       └── [id].tsx           Category detail: FlatList, empty and not-found states
+│   ├── components/
+│   │   ├── CategoryCard.tsx       Reusable category tile
+│   │   ├── ProductCard.tsx        Reusable product card with ADD
+│   │   ├── app-tabs.tsx           Native tab bar
+│   │   ├── app-tabs.web.tsx       Web tab bar
+│   │   └── animated-icon.tsx      Splash overlay
+│   ├── constants/
+│   │   └── theme.ts               Light and dark palettes
+│   ├── data/
+│   │   ├── categories.ts          Category type and list
+│   │   └── products.ts            Product type and catalog
+│   └── utils/
+│       └── format.ts              Price and item-count formatting
+├── __tests__/
+│   ├── category-card.test.tsx
+│   ├── category-screen.test.tsx
+│   ├── data.test.ts
+│   ├── format.test.ts
+│   ├── home.test.tsx
+│   └── product-card.test.tsx
+└── docs/
+    └── screenshots/               Phone-size screenshots per milestone
 ```
 
 ## Data models
