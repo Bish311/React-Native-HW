@@ -1,11 +1,12 @@
 import { type Href, Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { Alert, FlatList, Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors, MaxContentWidth, type Palette } from '@/constants/theme';
 import ProductCard from '@/components/ProductCard';
 import { categories } from '@/data/categories';
 import { products, type Product } from '@/data/products';
+import { formatItemCount } from '@/utils/format';
 
 export default function CategoryScreen() {
   const palette = Colors[useColorScheme() === 'dark' ? 'dark' : 'light'];
@@ -24,16 +25,25 @@ export default function CategoryScreen() {
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
       <View style={styles.content}>
         {category ? (
-          <>
-            <Text style={styles.title}>{category.name}</Text>
-            <ScrollView contentContainerStyle={styles.grid}>
-              {categoryProducts.map((product) => (
-                <View key={product.id} style={styles.cell}>
-                  <ProductCard product={product} onAdd={handleAdd} />
-                </View>
-              ))}
-            </ScrollView>
-          </>
+          <FlatList
+            data={categoryProducts}
+            keyExtractor={(item) => item.id}
+            numColumns={2}
+            columnWrapperStyle={styles.row}
+            contentContainerStyle={styles.list}
+            renderItem={({ item }) => (
+              <View style={styles.cell}>
+                <ProductCard product={item} onAdd={handleAdd} />
+              </View>
+            )}
+            ListHeaderComponent={
+              <View style={styles.header}>
+                <Text style={styles.title}>{category.name}</Text>
+                <Text style={styles.count}>{formatItemCount(categoryProducts.length)}</Text>
+              </View>
+            }
+            ListEmptyComponent={<Text style={styles.empty}>No products in {category.name} yet</Text>}
+          />
         ) : (
           <>
             <Text style={styles.title}>Category not found</Text>
@@ -58,6 +68,7 @@ function createStyles(palette: Palette) {
       backgroundColor: palette.background,
     },
     content: {
+      flex: 1,
       width: '100%',
       maxWidth: MaxContentWidth,
       alignSelf: 'center',
@@ -69,11 +80,22 @@ function createStyles(palette: Palette) {
       fontWeight: '700',
       color: palette.text,
     },
-    grid: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
+    list: {
+      gap: 12,
+    },
+    row: {
       justifyContent: 'space-between',
-      rowGap: 12,
+    },
+    header: {
+      gap: 4,
+    },
+    count: {
+      fontSize: 14,
+      color: palette.textSecondary,
+    },
+    empty: {
+      fontSize: 15,
+      color: palette.textSecondary,
     },
     cell: {
       width: '48%',
